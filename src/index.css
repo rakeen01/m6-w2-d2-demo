@@ -1,5 +1,8 @@
 :root {
-  --redux-color: #764abc;
+  --redux-color: #2f6f5e;
+  --accent-color: #c65f3d;
+  --page-bg: #f4f1ea;
+  --panel-bg: #fffdf9;
 }
 
 html {
@@ -12,11 +15,10 @@ body {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Trebuchet MS', 'Segoe UI', 'Verdana', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #fbfaf7 0%, var(--page-bg) 100%);
 }
 
 div#root {
@@ -48,8 +50,6 @@ button {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Navbar */
-
 .App {
   height: 100%;
   display: flex;
@@ -70,8 +70,6 @@ nav section h1,
 nav section {
   color: white;
 }
-
-/* Main content */
 
 section {
   max-width: 800px;
@@ -190,13 +188,14 @@ button:disabled:hover {
 /* TodoMVC App CSS */
 
 main {
-  background: #f5f5f5;
+  background: transparent;
   color: #111111;
   min-width: 230px;
   display: flex;
   flex-direction: column;
   align-items: center;
   flex-grow: 2;
+  padding: 2rem 0 3rem;
 }
 
 main h1,
@@ -205,7 +204,7 @@ main h2 {
   font-size: 50px;
   font-weight: 200;
   text-align: center;
-  color: #b83f45;
+  color: var(--accent-color);
   margin-top: 0;
   -webkit-text-rendering: optimizeLegibility;
   -moz-text-rendering: optimizeLegibility;
@@ -221,13 +220,14 @@ main h2 {
 }
 
 .todoapp {
-  background: #fff;
+  background: var(--panel-bg);
   min-width: 800px;
   position: relative;
   display: flex;
   text-align: left;
   flex-direction: column;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 25px 50px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(31, 48, 43, 0.08);
 }
 
 .todoapp input::input-placeholder,
@@ -257,7 +257,7 @@ main h2 {
   font-size: 80px;
   font-weight: 200;
   text-align: center;
-  color: #b83f45;
+  color: var(--accent-color);
   -webkit-text-rendering: optimizeLegibility;
   -moz-text-rendering: optimizeLegibility;
   text-rendering: optimizeLegibility;
@@ -272,7 +272,7 @@ main h2 {
   font-family: inherit;
   font-weight: inherit;
   line-height: 1.4em;
-  color: inherit;
+  color: #000000;
   padding: 6px;
   border: 1px solid #999;
   box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
@@ -284,7 +284,7 @@ main h2 {
 .new-todo {
   padding: 16px 16px 16px 60px;
   border: none;
-  background: rgba(0, 0, 0, 0.003);
+  background: rgba(47, 111, 94, 0.03);
   box-shadow: inset 0 -2px 1px rgba(0, 0, 0, 0.03);
 }
 
@@ -344,13 +344,12 @@ ul.todo-list {
 .todo-list li .toggle {
   text-align: center;
   width: 40px;
-  /* auto, since non-WebKit browsers doesn't support input styling */
   height: auto;
   position: absolute;
   top: 0;
   bottom: 0;
   margin: auto 0;
-  border: none; /* Mobile Safari */
+  border: none;
   -webkit-appearance: none;
   appearance: none;
 }
@@ -360,10 +359,6 @@ ul.todo-list {
 }
 
 .todo-list li .toggle + .todo-text {
-  /*
-		Firefox requires `#` to be escaped - https://bugzilla.mozilla.org/show_bug.cgi?id=922433
-		IE and Edge requires *everything* to be escaped to render, so we do that instead of just the `#` - https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/7157459/
-	*/
   background-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%22-10%20-18%20100%20135%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22none%22%20stroke%3D%22%23ededed%22%20stroke-width%3D%223%22/%3E%3C/svg%3E');
   background-repeat: no-repeat;
   background-position: center left;
@@ -439,10 +434,9 @@ ul.todo-list {
 }
 
 .todo-list li .destroy:hover {
-  color: #af5b5e;
+  color: #9f563e;
 }
 
-/* Font-Awesome base icon rules */
 .svg-inline--fa.fa-w-11 {
   width: 0.6875em;
 }
@@ -490,7 +484,7 @@ ul.todo-list {
 }
 
 .filters.statusFilters li button {
-  color: inherit;
+  color: #000000;
   margin: 3px;
   padding: 3px 7px;
   text-decoration: none;
@@ -501,11 +495,11 @@ ul.todo-list {
 }
 
 .filters.statusFilters li button:hover {
-  border-color: rgba(175, 47, 47, 0.1);
+  border-color: rgba(198, 95, 61, 0.16);
 }
 
 .filters.statusFilters li button.selected {
-  border-color: rgba(175, 47, 47, 0.3);
+  border-color: rgba(198, 95, 61, 0.35);
 }
 
 .filters.colorFilters .color-block {
@@ -539,10 +533,6 @@ ul.todo-list {
   text-decoration: underline;
 }
 
-/*
-	Hack to remove background from Mobile Safari.
-	Can't use it globally since it destroys checkboxes in Firefox
-*/
 @media screen and (-webkit-min-device-pixel-ratio: 0) {
   .toggle-all,
   .todo-list li .toggle {
@@ -586,4 +576,11 @@ form.colorSelection label {
 
 form.colorSelection input[type='checkbox'] {
   margin-right: 5px;
+}
+
+.app-note {
+  color: #5d645f;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  text-align: center;
 }

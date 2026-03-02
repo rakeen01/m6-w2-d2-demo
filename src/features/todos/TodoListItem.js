@@ -11,9 +11,7 @@ import {
   selectTodoById,
 } from './todosSlice'
 
-// Destructure `props.id`, since we just need the ID value
 const TodoListItem = ({ id }) => {
-  // Call our `selectTodoById` with the state _and_ the ID value
   const todo = useSelector((state) => selectTodoById(state, id))
   const { text, completed, color } = todo
 
@@ -23,18 +21,18 @@ const TodoListItem = ({ id }) => {
     dispatch(todoToggled(todo.id))
   }
 
-  const handleColorChanged = (e) => {
-    const color = e.target.value
-    dispatch(todoColorSelected(todo.id, color))
+  const handleColorChanged = ({ target }) => {
+    const selectedColor = target.value
+    dispatch(todoColorSelected(todo.id, selectedColor))
   }
 
-  const onDelete = () => {
+  const handleDeleteClick = () => {
     dispatch(todoDeleted(todo.id))
   }
 
-  const colorOptions = availableColors.map((c) => (
-    <option key={c} value={c}>
-      {capitalize(c)}
+  const colorOptions = availableColors.map((shade) => (
+    <option key={shade} value={shade}>
+      {capitalize(shade)}
     </option>
   ))
 
@@ -60,7 +58,7 @@ const TodoListItem = ({ id }) => {
             <option value=""></option>
             {colorOptions}
           </select>
-          <button className="destroy" onClick={onDelete}>
+          <button className="destroy" onClick={handleDeleteClick}>
             <TimesSolid />
           </button>
         </div>

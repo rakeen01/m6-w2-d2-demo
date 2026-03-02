@@ -13,18 +13,17 @@ const initialState = todosAdapter.getInitialState({
   status: 'idle',
 })
 
-// Thunk functions
 export const fetchTodos = createAsyncThunk('todos/fetchTodos', async () => {
-  const response = await client.get('/fakeApi/todos')
-  return response.todos
+  const result = await client.get('/fakeApi/todos')
+  return result.todos
 })
 
 export const saveNewTodo = createAsyncThunk(
   'todos/saveNewTodo',
   async (text) => {
-    const initialTodo = { text }
-    const response = await client.post('/fakeApi/todos', { todo: initialTodo })
-    return response.todo
+    const todoDraft = { text }
+    const result = await client.post('/fakeApi/todos', { todo: todoDraft })
+    return result.todo
   }
 )
 
@@ -49,21 +48,21 @@ const todosSlice = createSlice({
       },
     },
     todoDeleted: todosAdapter.removeOne,
-    allTodosCompleted(state, action) {
-      Object.values(state.entities).forEach((todo) => {
-        todo.completed = true
+    allTodosCompleted(state) {
+      Object.values(state.entities).forEach((todoEntry) => {
+        todoEntry.completed = true
       })
     },
-    completedTodosCleared(state, action) {
+    completedTodosCleared(state) {
       const completedIds = Object.values(state.entities)
-        .filter((todo) => todo.completed)
-        .map((todo) => todo.id)
+        .filter((todoEntry) => todoEntry.completed)
+        .map((todoEntry) => todoEntry.id)
       todosAdapter.removeMany(state, completedIds)
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchTodos.pending, (state, action) => {
+      .addCase(fetchTodos.pending, (state) => {
         state.status = 'loading'
       })
       .addCase(fetchTodos.fulfilled, (state, action) => {
@@ -77,7 +76,6 @@ const todosSlice = createSlice({
 export const {
   allTodosCompleted,
   completedTodosCleared,
-  todoAdded,
   todoColorSelected,
   todoDeleted,
   todoToggled,
@@ -91,40 +89,34 @@ export const {
 } = todosAdapter.getSelectors((state) => state.todos)
 
 export const selectTodoIds = createSelector(
-  // First, pass one or more "input selector" functions:
   selectTodos,
-  // Then, an "output selector" that receives all the input results as arguments
-  // and returns a final result value
   (todos) => todos.map((todo) => todo.id)
 )
 
 export const selectFilteredTodos = createSelector(
-  // First input selector: all todos
   selectTodos,
-  // Second input selector: all filter values
   (state) => state.filters,
-  // Output selector: receives both values
   (todos, filters) => {
     const { status, colors } = filters
-    const showAllCompletions = status === StatusFilters.All
-    if (showAllCompletions && colors.length === 0) {
+    const showEveryTodo = status === StatusFilters.All
+
+    if (showEveryTodo && colors.length === 0) {
       return todos
     }
 
     const completedStatus = status === StatusFilters.Completed
-    // Return either active or completed todos based on filter
-    return todos.filter((todo) => {
+    return todos.filter((todoEntry) => {
       const statusMatches =
-        showAllCompletions || todo.completed === completedStatus
-      const colorMatches = colors.length === 0 || colors.includes(todo.color)
+        showEveryTodo || todoEntry.completed === completedStatus
+      const colorMatches =
+        colors.length === 0 || colors.includes(todoEntry.color)
+
       return statusMatches && colorMatches
     })
   }
 )
 
 export const selectFilteredTodoIds = createSelector(
-  // Pass our other memoized selector as an input
   selectFilteredTodos,
-  // And derive data in the output selector
   (filteredTodos) => filteredTodos.map((todo) => todo.id)
 )

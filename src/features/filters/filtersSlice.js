@@ -21,18 +21,20 @@ const filtersSlice = createSlice({
     colorFilterChanged: {
       reducer(state, action) {
         let { color, changeType } = action.payload
-        const { colors } = state
+        const activeColors = state.colors
+
         switch (changeType) {
           case 'added': {
-            if (!colors.includes(color)) {
-              colors.push(color)
+            if (!activeColors.includes(color)) {
+              activeColors.push(color)
             }
             break
           }
           case 'removed': {
-            state.colors = colors.filter(
+            state.colors = activeColors.filter(
               (existingColor) => existingColor !== color
             )
+            break
           }
           default:
             return

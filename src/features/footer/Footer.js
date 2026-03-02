@@ -14,26 +14,26 @@ import {
 } from '../todos/todosSlice'
 
 const RemainingTodos = ({ count }) => {
-  const suffix = count === 1 ? '' : 's'
+  const itemLabel = count === 1 ? 'item' : 'items'
 
   return (
     <div className="todo-count">
-      <h5>Remaining Todos</h5>
-      <strong>{count}</strong> item{suffix} left
+      <h5>Tasks Left</h5>
+      <strong>{count}</strong> {itemLabel} left
     </div>
   )
 }
 
 const StatusFilter = ({ value: status, onChange }) => {
-  const renderedFilters = Object.keys(StatusFilters).map((key) => {
-    const value = StatusFilters[key]
-    const handleClick = () => onChange(value)
-    const className = value === status ? 'selected' : ''
+  const filterButtons = Object.keys(StatusFilters).map((label) => {
+    const filterValue = StatusFilters[label]
+    const handleClick = () => onChange(filterValue)
+    const className = filterValue === status ? 'selected' : ''
 
     return (
-      <li key={value}>
+      <li key={filterValue}>
         <button className={className} onClick={handleClick}>
-          {key}
+          {label}
         </button>
       </li>
     )
@@ -42,34 +42,34 @@ const StatusFilter = ({ value: status, onChange }) => {
   return (
     <div className="filters statusFilters">
       <h5>Filter by Status</h5>
-      <ul>{renderedFilters}</ul>
+      <ul>{filterButtons}</ul>
     </div>
   )
 }
 
 const ColorFilters = ({ value: colors, onChange }) => {
-  const renderedColors = availableColors.map((color) => {
-    const checked = colors.includes(color)
+  const colorToggles = availableColors.map((colorName) => {
+    const checked = colors.includes(colorName)
     const handleChange = () => {
       const changeType = checked ? 'removed' : 'added'
-      onChange(color, changeType)
+      onChange(colorName, changeType)
     }
 
     return (
-      <label key={color}>
+      <label key={colorName}>
         <input
           type="checkbox"
-          name={color}
+          name={colorName}
           checked={checked}
           onChange={handleChange}
         />
         <span
           className="color-block"
           style={{
-            backgroundColor: color,
+            backgroundColor: colorName,
           }}
         ></span>
-        {capitalize(color)}
+        {capitalize(colorName)}
       </label>
     )
   })
@@ -77,7 +77,7 @@ const ColorFilters = ({ value: colors, onChange }) => {
   return (
     <div className="filters colorFilters">
       <h5>Filter by Color</h5>
-      <form className="colorSelection">{renderedColors}</form>
+      <form className="colorSelection">{colorToggles}</form>
     </div>
   )
 }
@@ -85,11 +85,9 @@ const ColorFilters = ({ value: colors, onChange }) => {
 const Footer = () => {
   const dispatch = useDispatch()
 
-  const todosRemaining = useSelector((state) => {
-    const uncompletedTodos = selectTodos(state).filter(
-      (todo) => !todo.completed
-    )
-    return uncompletedTodos.length
+  const remainingCount = useSelector((state) => {
+    const openTodos = selectTodos(state).filter((todo) => !todo.completed)
+    return openTodos.length
   })
 
   const { status, colors } = useSelector((state) => state.filters)
@@ -107,14 +105,14 @@ const Footer = () => {
       <div className="actions">
         <h5>Actions</h5>
         <button className="button" onClick={onMarkCompletedClicked}>
-          Mark All Completed
+          Complete All
         </button>
         <button className="button" onClick={onClearCompletedClicked}>
           Clear Completed
         </button>
       </div>
 
-      <RemainingTodos count={todosRemaining} />
+      <RemainingTodos count={remainingCount} />
       <StatusFilter value={status} onChange={onStatusChange} />
       <ColorFilters value={colors} onChange={onColorChange} />
     </footer>
